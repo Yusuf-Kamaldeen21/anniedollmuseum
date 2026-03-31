@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="website">
+<meta name="author" content="Annie Anderson, Yusuf Kamaldeen">
+<meta name="description" content="Welcome to the Doll World Museum - Explore handcrafted, magical dolls created with passion and artistry">
+<meta property="og:title" content="Doll World Museum - Artisan Dolls">
+<meta property="og:description" content="Step into a magical world of handcrafted dolls">
+<title>Doll World Museum | Artisan Dolls</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet"> 
+<!-- <link href="https://cdn.jsdelivr.net/npm/i8-icon@0.9.4/i8-icon.min.css" rel="stylesheet"> -->
+
+<!--
+Fonts types
+1. Poppins 
+2. Montserat
+3. Arial
+
+icons 
+1. icons8
+
+2. fontawesome
+-->
+
+<link rel="stylesheet" href="stylesheet/styles.css">
+</head>
+<body>
+<!-- Navigation -->
+<nav>
+	<div class="logo">🎀 Doll Museum</div>
+	<div class="nav-content">
+			<ul class="nav-links" id="navLinks">
+					<li><a href="#home">Home</a></li>
+					<li><a href="#about">About</a></li>
+					<li><a href="#gallery">Gallery</a></li>
+					<li><a href="#tour">Museum Tour</a></li>
+					<li><a href="#testimonials">Reviews</a></li>
+					<li><a href="#contact">Contact</a></li>
+			</ul>
+			<a href="#gallery" class="shop-now-btn">Shop Now</a>
+	</div>
+	<div class="mobile-menu" id="mobileMenu">
+			<span></span>
+			<span></span>
+			<span></span>
+	</div>
+</nav>
+<section class="hero-section" id="home">
+<div class="container">
+      <div class="slide">
+				<!-- Only show the right-hand preview cards -->
+
+        <div
+          class="item"
+          style="
+            /* background: linear-gradient(135deg, #e6d5f5 0%, #ffc9e0 50%, #d4e7f7 100%); */
+            background-image: url('hero-images/flora.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+          "
+        >
+          <div class="content">
+            <a
+              class="seeMore"
+              target="_blank"
+              href="#"
+              ><button>Buy now</button></a
+            >
+          </div>
+        </div>
+
+        <div
+          class="item"
+          style="
+            /* background: linear-gradient(135deg, #e6d5f5 0%, #ffc9e0 50%, #d4e7f7 100%); */
+            background-image: url('hero-images/sofia.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+          "
+        >
+          <div class="content">
+            <a
+              class="seeMore"
+              target="_blank"
+              href="#gallery"
+              ><button>Buy now</button></a
+            >
+          </div>
+        </div>
+
+        <div
+          class="item"
+          style="
+            /* background: linear-gradient(135deg, #e6d5f5 0%, #ffc9e0 50%, #d4e7f7 100%); */
+            background-image: url('hero-images/cutemia.png'); 
+            background-size: contain;
+            background-repeat: no-repeat;
+          "
+        >
+          <div class="content">
+            <a
+              class="seeMore"
+              target="_blank"
+              href="#"
+              ><button>Buy now</button></a
+            >
+          </div> 
+        </div> 
+      </div>
+      <div class="button">
+        <button class="prev"><img width="30" height="25" src="https://img.icons8.com/ios-filled/50/1A1A1A/first.png" alt="first"/></button>
+        <button class="next"><img width="15" height="15" src="https://img.icons8.com/external-inkubators-glyph-inkubators/25/external-next-button-video-interface-inkubators-glyph-inkubators.png" alt="external-next-button-video-interface-inkubators-glyph-inkubators"/></button>
+      </div>
+    </div>
+ </section>
+ <!-- end of hero section v2 -->
+<!-- Hero Section --> 
+<!-- <section class="hero" id="home">
+	<div class="hero-content">
+			<h1>Welcome to the Doll World Museum</h1>
+			<p>Where Every Doll Tells a Magical Story</p>
+			<a href="#gallery" class="cta-btn">Visit the Doll Gallery</a>
+	</div>
+</section> -->
+
+<!-- About Section -->
+<section id="about">
+	<div class="about">
+			<div class="about-image">
+					<img src="images/ANNIE IMAGE.jpg" alt="Artist creating dolls">
+			</div>
+			<div class="about-content">
+					<h2 class="section-title">About the Artist</h2>
+					<p>Hello, i am the doll artist of this website. i use hardwork, passion on my doll's so that you can enjoy my products.</p>
+					<p>these doll's are from games i use on my system, so i snap them and use them for my design's and sell them.</p>
+					<p>i hope you like my doll's and thankyou</p>
+					<!-- <p>Hello! I'm a passionate doll artist who believes that every doll deserves to be cherished and loved. My journey began as a young dreamer who saw magic in every creation.</p> -->
+					<!-- <p>Each doll I create is handcrafted with love, attention to detail, and a sprinkle of imagination. From vintage-inspired beauties to modern fantasy characters, every piece tells its own unique story.</p> -->
+					<!-- <p>My mission is to bring joy, wonder, and a touch of magic into every home through these beautiful creations.</p> -->
+			</div>
+	</div>
+</section>
+
+<!-- Gallery Section -->
+<section class="gallery" id="gallery">
+	<h2 class="section-title">Doll Gallery</h2>
+	<div class="gallery-grid">
+			<div class="doll-card" data-doll="1">
+					<div class="doll-card-image"><img src="images/Vortellas18.png" alt=""></div>
+					<div class="doll-card-content">
+							<h3>Home Barbie</h3>
+							<p>A stunning vintage-inspired doll with delicate lace details and porcelain features.</p>
+							<div class="doll-price">₦25,000</div>
+							<div class="card-actions">
+									<button class="btn-secondary view-more-btn" data-doll-id="1">View More</button>
+									<button class="btn-secondary add-cart-btn" data-doll-id="1">Add to Cart</button>
+							</div>
+					</div>
+			</div>
+
+			<div class="doll-card" data-doll="2">
+					<div class="doll-card-image"><img src="images/Vortellas19.png" alt=""></div>
+					<div class="doll-card-content">
+							<h3>Hiphop Barbie</h3>
+							<p>An enchanting fairy doll with delicate wings and a whimsical spirit.</p>
+							<div class="doll-price">₦28,000</div>
+							<div class="card-actions">
+									<button class="btn-secondary view-more-btn" data-doll-id="2">View More</button>
+									<button class="btn-secondary add-cart-btn" data-doll-id="2">Add to Cart</button>
+							</div>
+					</div>
+			</div>
+			
+			<div class="doll-card" data-doll="3">
+					<div class="doll-card-image"><img src="images/Vortellas20.png" alt=""></div>
+					<div class="doll-card-content">
+							<h3>Night Party Barbie</h3>
+							<p>An enchanting fairy doll with delicate wings and a whimsical spirit.</p>
+							<div class="doll-price">₦28,000</div>
+							<div class="card-actions">
+									<button class="btn-secondary view-more-btn" data-doll-id="3">View More</button>
+									<button class="btn-secondary add-cart-btn" data-doll-id="3">Add to Cart</button>
+							</div>
+					</div>
+			</div>
+
+			<div class="doll-card" data-doll="4">
+					<div class="doll-card-image"><img src="images/Vortellas24.png" alt=""></div>
+					<div class="doll-card-content">
+							<h3>Beach Barbie</h3>
+							<p>A contemporary doll with trendy outfits and a bold personality.</p>
+							<div class="doll-price">₦22,000</div>
+							<div class="card-actions">
+									<button class="btn-secondary view-more-btn" data-doll-id="4">View More</button>
+									<button class="btn-secondary add-cart-btn" data-doll-id="4">Add to Cart</button>
+							</div>
+					</div>
+			</div>
+
+			<div class="doll-card" data-doll="5">
+					<div class="doll-card-image"><img src="images/Vortellas4.png" alt=""></div>
+					<div class="doll-card-content">
+							<h3>Picnic Barbie</h3>
+							<p>An elegant Japanese-inspired doll adorned with cherry blossom motifs.</p>
+							<div class="doll-price">₦32,000</div>
+							<div class="card-actions">
+									<button class="btn-secondary view-more-btn" data-doll-id="5">View More</button>
+									<button class="btn-secondary add-cart-btn" data-doll-id="5">Add to Cart</button>
+							</div>
+					</div>
+			</div>
+
+			<div class="doll-card" data-doll="6">
+					<div class="doll-card-image"><img src="images/Vortellas43.png" alt=""></div>
+					<div class="doll-card-content">
+							<h3>Gym barbie</h3>
+							<p>A fantasy doll with unicorn-themed accessories and pastel rainbow hair.</p>
+							<div class="doll-price">₦26,000</div>
+							<div class="card-actions">
+									<button class="btn-secondary view-more-btn" data-doll-id="6">View More</button>
+									<button class="btn-secondary add-cart-btn" data-doll-id="6">Add to Cart</button>
+							</div>
+					</div>
+			</div>
+	</div>
+</section>
+
+<!-- Museum Tour --> 
+<section id="tour">
+	<div class="museum-tour">
+			<h2 class="section-title">Museum Tour</h2>
+			<p style="text-align: center; margin-bottom: 2rem;">Explore our collections by theme and discover the perfect doll for you</p>
+			<div class="timeline">
+					<div class="timeline-item" data-collection="vintage" onclick="showCollection('vintage')">
+							<div class="timeline-icon">👑</div>
+							<h3>Barbie Dolls Collection</h3>
+							<p>Classic dolls inspired by Victorian and Edwardian eras with timeless elegance.</p>
+					</div>
+					<div class="timeline-item" data-collection="fantasy" onclick="showCollection('fantasy')">
+							<div class="timeline-icon">✨</div>
+							<h3>Picky Dolls Collection</h3>
+							<p>Magical creatures and fairytale characters brought to life in doll form.</p>
+					</div>
+					<div class="timeline-item" data-collection="modern" onclick="showCollection('modern')">
+							<div class="timeline-icon">🌟</div>
+							<h3>Realistic Dolls Collection</h3>
+							<p>Contemporary dolls with fashionable styles and diverse representations.</p>
+					</div>
+					<div class="timeline-item" data-collection="cultural" onclick="showCollection('cultural')">
+							<div class="timeline-icon">🌺</div>
+							<h3>Mermaid Dolls Collection</h3>
+							<p>Beautiful dolls celebrating cultures from around the world.</p>
+					</div>
+			</div>
+	</div>
+</section>
+
+<!-- Testimonials - Marquee Style --> 
+<section class="testimonials" id="testimonials">
+	<h2 class="section-title">Happy Collectors</h2>
+	<div class="marquee-container">
+		<div class="marquee-wrapper">
+			<div class="marquee-track">
+				<div class="testimonial-card marquee-card">
+					<div class="testimonial-avatar">👧</div>
+					<h3>Sarah M.</h3>
+					<p>Absolutely stunning! The attention to detail is incredible. My daughter hasn't put down her new fairy doll since it arrived!</p>
+				</div>
+				<div class="testimonial-card marquee-card">
+					<div class="testimonial-avatar">👩</div>
+					<h3>Amara O.</h3>
+					<p>These dolls are pure magic! I bought the Victorian Grace for my collection and it's become my favorite piece. Worth every naira!</p>
+				</div>
+				<div class="testimonial-card marquee-card">
+					<div class="testimonial-avatar">🧑</div>
+					<h3>Michael T.</h3>
+					<p>Purchased a doll as a gift for my niece. The quality exceeded expectations and the packaging was beautiful. Highly recommend!</p>
+				</div>
+				<div class="testimonial-card marquee-card">
+					<div class="testimonial-avatar">👱‍♀️</div>
+					<h3>Jennifer L.</h3>
+					<p>I'm obsessed with the beach collection! Each doll has such unique personality. They're perfect for display and so well-crafted!</p>
+				</div>
+				<div class="testimonial-card marquee-card">
+					<div class="testimonial-avatar">👵</div>
+					<h3>Grace N.</h3>
+					<p>Been collecting dolls for 30 years and these are among the finest I've ever owned. The artistry is truly exceptional!</p>
+				</div>
+				<div class="testimonial-card marquee-card">
+					<div class="testimonial-avatar">🧒</div>
+					<h3>David K.</h3>
+					<p>Got one as a collector's item and the value is incredible. Amazing craftsmanship and attention to every tiny detail!</p>
+				</div>
+				<div class="testimonial-card marquee-card">
+					<div class="testimonial-avatar">👩‍🦱</div>
+					<h3>Lisa P.</h3>
+					<p>The packaging alone is worth it! Everything came pristine. I've recommended this to all my collector friends already!</p>
+				</div>
+				<div class="testimonial-card marquee-card">
+					<div class="testimonial-avatar">🧑‍🦲</div>
+					<h3>James R.</h3>
+					<p>Ordered for my mother and she absolutely loves them. The quality is premium and delivery was super fast!</p>
+				</div>
+				<!-- Duplicate cards for seamless loop -->
+				<div class="testimonial-card marquee-card">
+					<div class="testimonial-avatar">👧</div>
+					<h3>Sarah M.</h3>
+					<p>Absolutely stunning! The attention to detail is incredible. My daughter hasn't put down her new fairy doll since it arrived!</p>
+				</div>
+				<div class="testimonial-card marquee-card">
+					<div class="testimonial-avatar">👩</div>
+					<h3>Amara O.</h3>
+					<p>These dolls are pure magic! I bought the Victorian Grace for my collection and it's become my favorite piece. Worth every naira!</p>
+				</div>
+				<div class="testimonial-card marquee-card">
+					<div class="testimonial-avatar">🧑</div>
+					<h3>Michael T.</h3>
+					<p>Purchased a doll as a gift for my niece. The quality exceeded expectations and the packaging was beautiful. Highly recommend!</p>
+				</div>
+				<div class="testimonial-card marquee-card">
+					<div class="testimonial-avatar">👱‍♀️</div>
+					<h3>Jennifer L.</h3>
+					<p>I'm obsessed with the beach collection! Each doll has such unique personality. They're perfect for display and so well-crafted!</p>
+				</div>
+				<div class="testimonial-card marquee-card">
+					<div class="testimonial-avatar">👵</div>
+					<h3>Grace N.</h3>
+					<p>Been collecting dolls for 30 years and these are among the finest I've ever owned. The artistry is truly exceptional!</p>
+				</div>
+				<div class="testimonial-card marquee-card">
+					<div class="testimonial-avatar">🧒</div>
+					<h3>David K.</h3>
+					<p>Got one as a collector's item and the value is incredible. Amazing craftsmanship and attention to every tiny detail!</p>
+				</div>
+				<div class="testimonial-card marquee-card">
+					<div class="testimonial-avatar">👩‍🦱</div>
+					<h3>Lisa P.</h3>
+					<p>The packaging alone is worth it! Everything came pristine. I've recommended this to all my collector friends already!</p>
+				</div>
+				<div class="testimonial-card marquee-card">
+					<div class="testimonial-avatar">🧑‍🦲</div>
+					<h3>James R.</h3>
+					<p>Ordered for my mother and she absolutely loves them. The quality is premium and delivery was super fast!</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Shop/Cart Section --> 
+<section class="shop-section" id="shop" style="display: none;">
+	<div class="shop-container">
+			<button class="back-btn" id="backToGallery">← Back to Gallery</button>
+			<h2 class="section-title">Shopping Cart</h2>
+			<div class="cart-content">
+					<div class="cart-items" id="cartItems">
+							<p style="text-align: center; color: #8a7a9b;">Your cart is empty. Start adding dolls! 🎀</p>
+					</div>
+					<div class="cart-summary">
+							<h3>Order Summary</h3>
+							<div class="summary-line">
+									<span>Subtotal:</span>
+									<span id="subtotal">₦0</span>
+							</div>
+							<div class="summary-line">
+									<span>Shipping:</span>
+									<span id="shipping">₦2,000</span>
+							</div>
+							<div class="summary-line total">
+									<span>Total:</span>
+									<span id="total">₦0</span>
+							</div>
+							<button class="cta-btn" id="checkoutBtn" style="width: 100%; margin-top: 1rem;">Proceed to Checkout</button>
+					</div>
+			</div>
+	</div>
+</section>
+
+<!-- Doll Detail Page -->
+<section class="doll-detail" id="dollDetail" style="display: none;" tabindex="-1" role="region" aria-label="Doll detail">
+	<div class="detail-container">
+			<button class="back-btn" id="backToGalleryFromDetail">← Back to Gallery</button>
+			<div class="detail-content" id="detailContent">
+					<!-- Content will be dynamically inserted -->
+			</div>
+	</div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+	<h2 class="section-title">Get in Touch</h2>
+	<form id="contactForm">
+			<div class="form-group">
+					<label for="name">Name</label>
+					<input type="text" id="name" name="name" required>
+			</div>
+			<div class="form-group">
+					<label for="email">Email</label>
+					<input type="email" id="email" name="email" required>
+			</div>
+			<div class="form-group">
+					<label for="message">Message</label>
+					<textarea id="message" name="message" rows="5" required></textarea>
+			</div>
+			<button type="submit" class="cta-btn">Send Message</button>
+	</form>
+	
+	<div class="social-links">
+			<a href="https://facebook.com" target="_blank" aria-label="Facebook"><img width="40" height="40" src="https://img.icons8.com/3d-fluency/94/facebook-logo.png" alt="facebook-logo"/></a>
+			<a href="https://instagram.com" target="_blank" aria-label="Instagram"><img width="40" height="40" src="https://img.icons8.com/3d-fluency/94/instagram-logo.png" alt="instagram-logo"/></a>
+			<a href="https://tiktok.com" target="_blank" aria-label="TikTok"><img width="40" height="40" src="https://img.icons8.com/3d-fluency/94/tiktok-logo.png" alt="tiktok-logo"/></a>
+			<a href="https://twitter.com" target="_blank" aria-label="Twitter"><img width="40" height="40" src="https://img.icons8.com/color/48/twitter-circled--v1.png" alt="twitter-circled--v1"/></a>
+	</div>
+</section>
+
+<!-- Footer -->
+<footer>
+	<div class="footer-content">
+			<div class="footer-links">
+					<a href="#home">Home</a>
+					<a href="#about">About</a>
+					<a href="#gallery">Gallery</a>
+					<a href="#tour">Museum Tour</a>
+					<a href="#contact">Contact</a>
+			</div>
+			
+			<div class="newsletter">
+					<h3>Subscribe to Our Newsletter</h3>
+					<form id="newsletterForm">
+							<input type="email" placeholder="Enter your email" required>
+							<button type="submit">Subscribe</button>
+					</form>
+			</div>
+			
+			<p style="margin-top: 2rem;">&copy; 2025 Doll World Museum. All rights reserved. Handcrafted with love ✨</p>
+	</div>
+</footer>
+
+<!-- Floating Cart Badge -->
+<div class="cart-badge" id="cartBadge">
+	🛒
+	<span class="cart-count" id="cartCount" style="display: none;">0</span>
+</div>
+
+<script src="doll-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

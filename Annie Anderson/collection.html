@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Collection</title>
+  <link rel="stylesheet" href="stylesheet/styles.css">
+  <script src="doll-data.js"></script>
+  <script src="script.js"></script>
+</head>
+<body>
+  <nav>
+    <div class="logo">🎀 Doll Museum</div>
+    <div class="nav-content">
+      <ul class="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#gallery">Gallery</a></li>
+        <li><a href="index.html#tour">Museum Tour</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <a href="index.html#gallery" class="shop-now-btn">Shop Now</a>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <main style="padding-top: 6rem;">
+    <section class="collection-hero visible" role="region" aria-labelledby="collectionTitle" style="padding: 3rem 5%;">
+      <h1 id="collectionTitle" class="section-title">Collection</h1>
+      <p id="collectionDescription" style="text-align:center; max-width:900px; margin: 1rem auto 0 auto; color: #6a5a7b;"></p>
+    </section>
+
+    <section id="collectionGridSection" class="visible" role="region" aria-label="Collection grid" style="padding: 2rem 5%;">
+      <div id="collectionGrid" class="gallery-grid" role="list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#gallery">Gallery</a>
+      </div>
+      <div class="newsletter">
+					<h3>Subscribe to Our Newsletter</h3>
+					<form id="newsletterForm">
+							<input type="email" placeholder="Enter your email" required>
+							<button type="submit">Subscribe</button>
+					</form>
+			</div>
+      <!-- <p style="margin-top: 2rem;">&copy; 2025 Doll World Museum</p> -->
+			<p style="margin-top: 2rem;">&copy; 2025 Doll World Museum. All rights reserved. Handcrafted with love ✨</p>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Section (same as doll-detail.html) -->
+  <section class="shop-section" id="shop" style="display: none;">
+    <div class="shop-container">
+        <button class="back-btn" id="backToGallery">← Back to Gallery</button>
+        <h2 class="section-title">Shopping Cart</h2>
+        <div class="cart-content">
+            <div class="cart-items" id="cartItems">
+                <p style="text-align: center; color: #8a7a9b;">Your cart is empty. Start adding dolls! 🎀</p>
+            </div>
+            <div class="cart-summary">
+                <h3>Order Summary</h3>
+                <div class="summary-line">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">₦0</span>
+                </div>
+                <div class="summary-line">
+                    <span>Shipping:</span>
+                    <span id="shipping">₦0</span>
+                </div>
+                <div class="summary-line total">
+                    <span>Total:</span>
+                    <span id="total">₦0</span>
+                </div>
+                <button class="cta-btn" id="checkoutBtn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+  </section>
+
+  <!-- Floating Cart Badge (same as other pages) -->
+  <div class="cart-badge" id="cartBadge">
+    🛒
+    <span class="cart-count" id="cartCount" style="display: none;">0</span>
+  </div>
+
+<script>
+// Small embedded data and rendering logic so this page is standalone
+(function(){
+  // minimal set of collection metadata and sample doll data
+  const collectionInfo = {
+    vintage: { title: '👑 Barbie Dolls', description: 'Step back in time with our exquisite vintage dolls.' },
+    fantasy: { title: '✨ Picky Dolls', description: 'Enter a world of magic and wonder with whimsical designs.' },
+    modern: { title: '🌟 Realistic Dolls', description: 'Contemporary styles and bold personalities.' },
+    cultural: { title: '🌺 Mermaid Dolls', description: 'Beautiful dolls celebrating cultures from around the world.' }
+  };
+
+  // Map doll IDs from window.dollData (1-6) for each collection, cycling to create 20 cards
+  function makeDollFromData(index){
+    // cycle through doll IDs 1-6 and pull from window.dollData
+    const dollId = String((index % 6) + 1); // maps 0->1, 1->2, ..., 5->6, 6->1, etc.
+    const baseData = window.dollData && window.dollData[dollId];
+    if(!baseData) return null; // skip if data not available
+    return {
+      id: dollId, // use numeric ID (1-6) not collection-prefixed
+      name: baseData.name,
+      price: baseData.price,
+      description: baseData.description,
+      icon: baseData.icon,
+      features: baseData.features || []
+    };
+  }
+
+  // Read query param
+  const params = new URLSearchParams(window.location.search);
+  const collectionKey = params.get('collection') || 'modern';
+  const info = collectionInfo[collectionKey] || { title: collectionKey, description: '' };
+
+  document.getElementById('collectionTitle').textContent = info.title;
+  document.getElementById('collectionDescription').textContent = info.description;
+
+  // Render 20 cards using real doll data
+  const grid = document.getElementById('collectionGrid');
+  const dolls = Array.from({ length: 20 }, (_, i) => makeDollFromData(i)).filter(d => d !== null);
+
+  grid.innerHTML = dolls.map(d => `
+    <div class="doll-card" data-doll="${d.id}">
+      <div class="doll-card-image">${d.icon}</div>
+      <div class="doll-card-content">
+        <h3>${d.name}</h3>
+        <p>${d.description}</p>
+        <div class="doll-price">₦${d.price.toLocaleString()}</div>
+        <div class="card-actions">
+          <button class="btn-secondary view-more-btn" data-doll-id="${d.id}">View More</button>
+          <button class="btn-secondary add-cart-btn" data-doll-id="${d.id}">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Use event delegation for buttons so clicks always map to the correct doll ID
+  // This mirrors the pattern used in script.js for reliability across all pages
+  grid.addEventListener('click', function(e){
+    const btn = e.target.closest('button');
+    if(!btn || !grid.contains(btn)) return;
+    const dollId = btn.getAttribute('data-doll-id');
+    if(!dollId) return;
+    
+    if(btn.classList.contains('view-more-btn')){
+      // Navigate to the detail page with the numeric doll ID and source=collection
+      window.location.href = `doll-detail.html?doll=${encodeURIComponent(dollId)}&source=collection&collection=${encodeURIComponent(collectionKey)}`;
+    } else if(btn.classList.contains('add-cart-btn')){
+      // Use global addToCart function if available (loaded from script.js)
+      if(window.addToCart){
+        window.addToCart(dollId);
+        if(window.showNotification) window.showNotification('Added to cart! 🛒');
+      } else {
+        // Fallback: write to localStorage directly
+        const CART_KEY = 'dollCart_v1';
+        let cart = [];
+        try{ cart = JSON.parse(localStorage.getItem(CART_KEY)) || []; }catch(e){cart = []}
+        const doll = window.dollData && window.dollData[dollId];
+        if(doll){
+          const existing = cart.find(i=>i.id===dollId);
+          if(existing) existing.quantity++;
+          else cart.push({ id: dollId, name: doll.name, price: doll.price, quantity: 1, icon: doll.icon });
+          try{ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }catch(e){}
+          btn.textContent = 'Added';
+          setTimeout(()=> btn.textContent = 'Add to Cart', 1200);
+        }
+      }
+    }
+  });
+
+  // accessibility: focus main heading
+  const titleEl = document.getElementById('collectionTitle');
+  if(titleEl) titleEl.setAttribute('tabindex','-1');
+  if(titleEl) titleEl.focus();
+
+})();
+</script>
+<script>
+// mobile menu toggle for collection page
+const mobileMenu = document.getElementById('mobileMenu');
+const navContent = document.querySelector('.nav-content');
+if(mobileMenu && navContent){
+  mobileMenu.addEventListener('click', ()=> navContent.classList.toggle('active'));
+  document.querySelectorAll('.nav-links a, .shop-now-btn').forEach(link=> link.addEventListener('click', ()=> navContent.classList.remove('active')));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Welcome to the Doll World Museum - Explore handcrafted, magical dolls created with passion and artistry">
+<meta property="og:title" content="Doll World Museum - Artisan Dolls">
+<meta property="og:description" content="Step into a magical world of handcrafted dolls">
+<meta property="og:type" content="website">
+<title>Doll World Museum | Artisan Dolls</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+	* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+	}
+
+	:root {
+			--pastel-pink: #ffc9e0;
+			--lavender: #e6d5f5;
+			--cream: #fef9f3;
+			--baby-blue: #d4e7f7;
+			--gold: #f0d895;
+			--dark-text: #5a4a6b;
+			--light-shadow: rgba(90, 74, 107, 0.1);
+	}
+
+	body {
+			font-family: 'Quicksand', sans-serif;
+			color: var(--dark-text);
+			background: linear-gradient(135deg, var(--cream) 0%, var(--baby-blue) 100%);
+			overflow-x: hidden;
+	}
+
+	h1, h2, h3 {
+			font-family: 'Playfair Display', serif;
+	}
+
+	/* Navigation */
+	nav {
+			position: fixed;
+			top: 0;
+			width: 100%;
+			background: rgba(254, 249, 243, 0.95);
+			backdrop-filter: blur(10px);
+			padding: 1rem 5%;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			z-index: 1000;
+			box-shadow: 0 4px 20px var(--light-shadow);
+			transition: all 0.3s ease;
+	}
+
+	.nav-content {
+			display: flex;
+			align-items: center;
+			gap: 3rem;
+			flex: 1;
+			justify-content: space-between;
+	}
+
+	.logo {
+			font-size: 1.8rem;
+			font-weight: 700;
+			color: var(--dark-text);
+			font-family: 'Playfair Display', serif;
+	}
+
+	.nav-links {
+			display: flex;
+			gap: 2rem;
+			list-style: none;
+			align-items: center;
+	}
+
+	.nav-links a {
+			color: var(--dark-text);
+			text-decoration: none;
+			font-weight: 500;
+			transition: all 0.3s ease;
+			position: relative;
+	}
+
+	.nav-links a:hover {
+			color: var(--pastel-pink);
+	}
+
+	.nav-links a::after {
+			content: '';
+			position: absolute;
+			bottom: -5px;
+			left: 0;
+			width: 0;
+			height: 2px;
+			background: var(--pastel-pink);
+			transition: width 0.3s ease;
+	}
+
+	.nav-links a:hover::after {
+			width: 100%;
+	}
+
+	.mobile-menu {
+			display: none;
+			flex-direction: column;
+			gap: 5px;
+			cursor: pointer;
+	}
+
+	.mobile-menu span {
+			width: 25px;
+			height: 3px;
+			background: var(--dark-text);
+			border-radius: 3px;
+			transition: all 0.3s ease;
+	}
+
+	.shop-now-btn {
+			padding: 0.7rem 1.8rem;
+			background: linear-gradient(135deg, var(--pastel-pink), var(--lavender));
+			color: white;
+			border: none;
+			border-radius: 25px;
+			font-weight: 600;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			box-shadow: 0 5px 15px rgba(255, 201, 224, 0.3);
+			text-decoration: none;
+			display: inline-block;
+			font-size: 1rem;
+	}
+
+	.shop-now-btn:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 8px 20px rgba(255, 201, 224, 0.5);
+	}
+
+	/* Hero Section */
+	.hero {
+			height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+			padding: 0 5%;
+			position: relative;
+			overflow: hidden;
+			background: linear-gradient(135deg, var(--lavender) 0%, var(--pastel-pink) 50%, var(--baby-blue) 100%);
+	}
+
+	.hero::before {
+			content: '✨';
+			position: absolute;
+			font-size: 4rem;
+			top: 20%;
+			left: 10%;
+			animation: float 6s ease-in-out infinite;
+	}
+
+	.hero::after {
+			content: '🎀';
+			position: absolute;
+			font-size: 3rem;
+			bottom: 20%;
+			right: 15%;
+			animation: float 5s ease-in-out infinite;
+	}
+
+	@keyframes float {
+			0%, 100% { transform: translateY(0); }
+			50% { transform: translateY(-20px); }
+	}
+
+	.hero-content {
+			max-width: 800px;
+			animation: fadeInUp 1s ease;
+			position: relative;
+			z-index: 10;
+	}
+
+	.hero h1 {
+			font-size: 4rem;
+			margin-bottom: 1rem;
+			color: white;
+			text-shadow: 2px 2px 10px rgba(90, 74, 107, 0.3);
+	}
+
+	.hero p {
+			font-size: 1.5rem;
+			margin-bottom: 2rem;
+			color: white;
+	}
+
+	.cta-btn {
+			padding: 1rem 2.5rem;
+			background: linear-gradient(135deg, var(--gold) 0%, var(--pastel-pink) 100%);
+			color: var(--dark-text);
+			border: none;
+			border-radius: 50px;
+			font-size: 1.1rem;
+			font-weight: 600;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			box-shadow: 0 10px 30px rgba(240, 216, 149, 0.4);
+			text-decoration: none;
+			display: inline-block;
+	}
+
+	.cta-btn:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 15px 40px rgba(240, 216, 149, 0.6);
+	}
+
+	/* Section Styling */
+	section {
+			padding: 5rem 5%;
+			opacity: 0;
+			transform: translateY(50px);
+			transition: all 0.8s ease;
+	}
+
+	section.visible {
+			opacity: 1;
+			transform: translateY(0);
+	}
+
+	.section-title {
+			text-align: center;
+			font-size: 3rem;
+			margin-bottom: 1rem;
+			color: var(--dark-text);
+			position: relative;
+			display: inline-block;
+			left: 50%;
+			transform: translateX(-50%);
+	}
+
+	.section-title::after {
+			content: '';
+			position: absolute;
+			bottom: -10px;
+			left: 50%;
+			transform: translateX(-50%);
+			width: 100px;
+			height: 4px;
+			background: linear-gradient(90deg, var(--pastel-pink), var(--lavender));
+			border-radius: 2px;
+	}
+
+	/* About Section */
+	.about {
+			background: white;
+			border-radius: 30px;
+			padding: 4rem;
+			margin: 2rem auto;
+			max-width: 1200px;
+			box-shadow: 0 20px 60px var(--light-shadow);
+			display: flex;
+			gap: 3rem;
+			align-items: center;
+	}
+
+	.about-image {
+			flex: 1;
+			min-width: 300px;
+	}
+
+	.about-image img {
+			width: 100%;
+			border-radius: 20px;
+			box-shadow: 0 15px 40px var(--light-shadow);
+	}
+
+	.about-content {
+			flex: 1.5;
+	}
+
+	.about-content h2 {
+			margin-bottom: 1.5rem;
+			font-size: 2.5rem;
+	}
+
+	.about-content p {
+			line-height: 1.8;
+			font-size: 1.1rem;
+			margin-bottom: 1rem;
+	}
+
+	/* Gallery Section */
+	.gallery {
+			background: transparent;
+	}
+
+	.gallery-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 2rem;
+			margin-top: 3rem;
+	}
+
+	.doll-card {
+			background: white;
+			border-radius: 20px;
+			overflow: hidden;
+			box-shadow: 0 10px 30px var(--light-shadow);
+			transition: all 0.4s ease;
+			cursor: pointer;
+	}
+
+	.doll-card:hover {
+			transform: translateY(-10px);
+			box-shadow: 0 20px 50px rgba(90, 74, 107, 0.2);
+	}
+
+	.doll-card-image {
+			width: 100%;
+			height: 350px;
+			background: linear-gradient(135deg, var(--lavender), var(--pastel-pink));
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 5rem;
+			position: relative;
+			overflow: hidden;
+	}
+
+	.doll-card-image::before {
+			content: '✨';
+			position: absolute;
+			font-size: 2rem;
+			top: 10px;
+			right: 10px;
+			animation: sparkle 2s ease-in-out infinite;
+	}
+
+	@keyframes sparkle {
+			0%, 100% { opacity: 1; transform: scale(1); }
+			50% { opacity: 0.5; transform: scale(1.2); }
+	}
+
+	.doll-card-content {
+			padding: 1.5rem;
+	}
+
+	.doll-card-content h3 {
+			font-size: 1.5rem;
+			margin-bottom: 0.5rem;
+	}
+
+	.doll-card-content p {
+			color: #8a7a9b;
+			margin-bottom: 1rem;
+	}
+
+	.doll-price {
+			font-size: 1.3rem;
+			font-weight: 700;
+			color: var(--pastel-pink);
+			margin-bottom: 1rem;
+	}
+
+	.card-actions {
+			display: flex;
+			gap: 1rem;
+	}
+
+	.btn-secondary {
+			padding: 0.7rem 1.5rem;
+			background: var(--lavender);
+			color: var(--dark-text);
+			border: none;
+			border-radius: 25px;
+			font-weight: 600;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			flex: 1;
+	}
+
+	.btn-secondary:hover {
+			background: var(--pastel-pink);
+			transform: scale(1.05);
+	}
+
+	/* Museum Tour */
+	.museum-tour {
+			background: white;
+			border-radius: 30px;
+			padding: 4rem;
+			margin: 2rem auto;
+			max-width: 1200px;
+			box-shadow: 0 20px 60px var(--light-shadow);
+	}
+
+	.timeline {
+			display: flex;
+			overflow-x: auto;
+			gap: 2rem;
+			padding: 2rem 0;
+			scroll-behavior: smooth;
+	}
+
+	.timeline-item {
+			min-width: 300px;
+			background: linear-gradient(135deg, var(--cream), var(--baby-blue));
+			border-radius: 20px;
+			padding: 2rem;
+			text-align: center;
+			box-shadow: 0 10px 25px var(--light-shadow);
+			transition: all 0.3s ease;
+			cursor: pointer;
+	}
+
+	.timeline-item:hover {
+			transform: scale(1.05);
+			box-shadow: 0 15px 35px var(--light-shadow);
+	}
+
+	.timeline-item h3 {
+			font-size: 1.8rem;
+			margin-bottom: 1rem;
+	}
+
+	.timeline-icon {
+			font-size: 4rem;
+			margin-bottom: 1rem;
+	}
+
+	/* Testimonials */
+	.testimonials {
+			text-align: center;
+	}
+
+	.testimonial-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 2rem;
+			margin-top: 3rem;
+	}
+
+	.testimonial-card {
+			background: white;
+			border-radius: 20px;
+			padding: 2rem;
+			box-shadow: 0 10px 30px var(--light-shadow);
+			position: relative;
+	}
+
+	.testimonial-card::before {
+			content: '"';
+			position: absolute;
+			top: -20px;
+			left: 20px;
+			font-size: 5rem;
+			color: var(--lavender);
+			font-family: 'Playfair Display', serif;
+	}
+
+	.testimonial-avatar {
+			width: 80px;
+			height: 80px;
+			border-radius: 50%;
+			margin: 0 auto 1rem;
+			background: linear-gradient(135deg, var(--pastel-pink), var(--lavender));
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 2rem;
+	}
+
+	/* Contact Section */
+	.contact {
+			background: white;
+			border-radius: 30px;
+			padding: 4rem;
+			margin: 2rem auto;
+			max-width: 800px;
+			box-shadow: 0 20px 60px var(--light-shadow);
+	}
+
+	.contact form {
+			display: flex;
+			flex-direction: column;
+			gap: 1.5rem;
+	}
+
+	.form-group {
+			display: flex;
+			flex-direction: column;
+	}
+
+	.form-group label {
+			margin-bottom: 0.5rem;
+			font-weight: 600;
+	}
+
+	.form-group input,
+	.form-group textarea {
+			padding: 1rem;
+			border: 2px solid var(--lavender);
+			border-radius: 15px;
+			font-family: 'Quicksand', sans-serif;
+			font-size: 1rem;
+			transition: all 0.3s ease;
+	}
+
+	.form-group input:focus,
+	.form-group textarea:focus {
+			outline: none;
+			border-color: var(--pastel-pink);
+			box-shadow: 0 5px 15px rgba(255, 201, 224, 0.3);
+	}
+
+	.social-links {
+			display: flex;
+			justify-content: center;
+			gap: 1.5rem;
+			margin: 2rem 0;
+	}
+
+	.social-links a {
+			width: 50px;
+			height: 50px;
+			border-radius: 50%;
+			background: linear-gradient(135deg, var(--pastel-pink), var(--lavender));
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 1.5rem;
+			text-decoration: none;
+			transition: all 0.3s ease;
+	}
+
+	.social-links a:hover {
+			transform: scale(1.2) rotate(10deg);
+	}
+
+	/* Footer */
+	footer {
+			background: var(--dark-text);
+			color: white;
+			padding: 3rem 5%;
+			text-align: center;
+	}
+
+	.footer-content {
+			max-width: 1200px;
+			margin: 0 auto;
+	}
+
+	.footer-links {
+			display: flex;
+			justify-content: center;
+			gap: 2rem;
+			margin-bottom: 2rem;
+			flex-wrap: wrap;
+	}
+
+	.footer-links a {
+			color: white;
+			text-decoration: none;
+			transition: all 0.3s ease;
+	}
+
+	.footer-links a:hover {
+			color: var(--pastel-pink);
+	}
+
+	.newsletter {
+			margin: 2rem 0;
+	}
+
+	.newsletter input {
+			padding: 0.8rem 1.5rem;
+			border: none;
+			border-radius: 25px 0 0 25px;
+			width: 300px;
+			max-width: 100%;
+	}
+
+	.newsletter button {
+			padding: 0.8rem 1.5rem;
+			border: none;
+			border-radius: 0 25px 25px 0;
+			background: var(--pastel-pink);
+			color: var(--dark-text);
+			font-weight: 600;
+			cursor: pointer;
+			transition: all 0.3s ease;
+	}
+
+	.newsletter button:hover {
+			background: var(--gold);
+	}
+
+	/* Shop/Cart Section */
+	.shop-section, .doll-detail, .collection-page {
+			min-height: 100vh;
+			padding-top: 100px;
+	}
+
+	.shop-container, .detail-container {
+			max-width: 1200px;
+			margin: 0 auto;
+			background: white;
+			border-radius: 30px;
+			padding: 3rem;
+			box-shadow: 0 20px 60px var(--light-shadow);
+	}
+
+	.back-btn {
+			padding: 0.8rem 1.5rem;
+			background: var(--lavender);
+			color: var(--dark-text);
+			border: none;
+			border-radius: 25px;
+			font-weight: 600;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			margin-bottom: 2rem;
+			font-size: 1rem;
+	}
+
+	.back-btn:hover {
+			background: var(--pastel-pink);
+			transform: translateX(-5px);
+	}
+
+	.cart-content {
+			display: grid;
+			grid-template-columns: 2fr 1fr;
+			gap: 2rem;
+			margin-top: 2rem;
+	}
+
+	.cart-items {
+			display: flex;
+			flex-direction: column;
+			gap: 1.5rem;
+	}
+
+	.cart-item {
+			display: flex;
+			gap: 1.5rem;
+			background: var(--cream);
+			padding: 1.5rem;
+			border-radius: 20px;
+			align-items: center;
+			position: relative;
+	}
+
+	.cart-item-image {
+			width: 120px;
+			height: 120px;
+			background: linear-gradient(135deg, var(--lavender), var(--pastel-pink));
+			border-radius: 15px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 3rem;
+			flex-shrink: 0;
+	}
+
+	.cart-item-details {
+			flex: 1;
+	}
+
+	.cart-item-details h3 {
+			font-size: 1.5rem;
+			margin-bottom: 0.5rem;
+	}
+
+	.cart-item-price {
+			font-size: 1.3rem;
+			color: var(--pastel-pink);
+			font-weight: 700;
+			margin-bottom: 1rem;
+	}
+
+	.quantity-control {
+			display: flex;
+			align-items: center;
+			gap: 1rem;
+	}
+
+	.quantity-btn {
+			width: 35px;
+			height: 35px;
+			border: none;
+			background: var(--lavender);
+			border-radius: 50%;
+			cursor: pointer;
+			font-size: 1.2rem;
+			transition: all 0.3s ease;
+	}
+
+	.quantity-btn:hover {
+			background: var(--pastel-pink);
+			transform: scale(1.1);
+	}
+
+	.quantity-display {
+			font-size: 1.2rem;
+			font-weight: 600;
+			min-width: 30px;
+			text-align: center;
+	}
+
+	.remove-item {
+			position: absolute;
+			top: 1rem;
+			right: 1rem;
+			background: none;
+			border: none;
+			font-size: 1.5rem;
+			cursor: pointer;
+			color: var(--dark-text);
+			transition: all 0.3s ease;
+	}
+
+	.remove-item:hover {
+			color: #ff6b6b;
+			transform: rotate(90deg);
+	}
+
+	.cart-summary {
+			background: var(--cream);
+			padding: 2rem;
+			border-radius: 20px;
+			height: fit-content;
+	}
+
+	.cart-summary h3 {
+			font-size: 1.8rem;
+			margin-bottom: 1.5rem;
+			text-align: center;
+	}
+
+	.summary-line {
+			display: flex;
+			justify-content: space-between;
+			padding: 1rem 0;
+			border-bottom: 1px solid var(--lavender);
+			font-size: 1.1rem;
+	}
+
+	.summary-line.total {
+			font-size: 1.4rem;
+			font-weight: 700;
+			color: var(--dark-text);
+			border-bottom: none;
+			margin-top: 1rem;
+	}
+
+	/* Doll Detail Page */
+	.detail-content {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 3rem;
+			align-items: start;
+	}
+
+	.detail-image-section {
+			position: sticky;
+			top: 100px;
+	}
+
+	.detail-main-image {
+			width: 100%;
+			height: 500px;
+			background: linear-gradient(135deg, var(--lavender), var(--pastel-pink));
+			border-radius: 20px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 10rem;
+			margin-bottom: 1rem;
+			box-shadow: 0 15px 40px var(--light-shadow);
+	}
+
+	.detail-info h1 {
+			font-size: 3rem;
+			margin-bottom: 1rem;
+	}
+
+	.detail-price {
+			font-size: 2.5rem;
+			color: var(--pastel-pink);
+			font-weight: 700;
+			margin-bottom: 2rem;
+	}
+
+	.detail-description {
+			line-height: 1.8;
+			font-size: 1.1rem;
+			margin-bottom: 2rem;
+			color: #6a5a7b;
+	}
+
+	.detail-features {
+			background: var(--cream);
+			padding: 2rem;
+			border-radius: 15px;
+			margin-bottom: 2rem;
+	}
+
+	.detail-features h3 {
+			font-size: 1.5rem;
+			margin-bottom: 1rem;
+	}
+
+	.detail-features ul {
+			list-style: none;
+			padding: 0;
+	}
+
+	.detail-features li {
+			padding: 0.8rem 0;
+			border-bottom: 1px solid var(--lavender);
+			font-size: 1.05rem;
+	}
+
+	.detail-features li:last-child {
+			border-bottom: none;
+	}
+
+	.detail-actions {
+			display: flex;
+			gap: 1rem;
+			margin-top: 2rem;
+	}
+
+	.detail-actions button {
+			flex: 1;
+	}
+
+	/* Cart Badge */
+	.cart-badge {
+			position: fixed;
+			bottom: 30px;
+			right: 30px;
+			width: 70px;
+			height: 70px;
+			background: linear-gradient(135deg, var(--pastel-pink), var(--lavender));
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 2rem;
+			cursor: pointer;
+			box-shadow: 0 10px 30px rgba(255, 201, 224, 0.5);
+			transition: all 0.3s ease;
+			z-index: 999;
+	}
+
+	.cart-badge:hover {
+			transform: scale(1.1);
+	}
+
+	.cart-count {
+			position: absolute;
+			top: -5px;
+			right: -5px;
+			background: #ff6b6b;
+			color: white;
+			width: 30px;
+			height: 30px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 0.9rem;
+			font-weight: 700;
+	}
+
+	/* Animations */
+	@keyframes fadeInUp {
+			from {
+					opacity: 0;
+					transform: translateY(50px);
+			}
+			to {
+					opacity: 1;
+					transform: translateY(0);
+			}
+	}
+
+	@keyframes slideIn {
+			from { transform: translateX(400px); opacity: 0; }
+			to { transform: translateX(0); opacity: 1; }
+	}
+	
+	@keyframes slideOut {
+			from { transform: translateX(0); opacity: 1; }
+			to { transform: translateX(400px); opacity: 0; }
+	}
+
+	/* Responsive */
+	@media (max-width: 968px) {
+			.cart-content,
+			.detail-content {
+					grid-template-columns: 1fr;
+			}
+
+			.detail-main-image {
+					height: 350px;
+					font-size: 7rem;
+			}
+
+			.detail-info h1 {
+					font-size: 2rem;
+			}
+	}
+
+	@media (max-width: 768px) {
+			.nav-content {
+					position: fixed;
+					top: 70px;
+					right: -100%;
+					flex-direction: column;
+					background: white;
+					width: 100%;
+					padding: 2rem;
+					box-shadow: 0 10px 30px var(--light-shadow);
+					transition: right 0.3s ease;
+					align-items: center;
+					gap: 1rem;
+			}
+
+			.nav-content.active {
+					right: 0;
+			}
+
+			.nav-links {
+					flex-direction: column;
+					width: 100%;
+					text-align: center;
+			}
+
+			.nav-links li {
+					width: 100%;
+					text-align: center;
+			}
+
+			.shop-now-btn {
+					width: 80%;
+					text-align: center;
+					margin-top: 0.5rem;
+			}
+
+			.mobile-menu {
+					display: flex;
+			}
+
+			.hero h1 {
+					font-size: 2.5rem;
+			}
+
+			.hero p {
+					font-size: 1.2rem;
+			}
+
+			.about {
+					flex-direction: column;
+					padding: 2rem;
+			}
+
+			.section-title {
+					font-size: 2rem;
+			}
+
+			.gallery-grid {
+					grid-template-columns: 1fr;
+			}
+
+			.museum-tour {
+					padding: 2rem;
+			}
+
+			.newsletter input {
+					width: 200px;
+			}
+
+			.shop-container,
+			.detail-container {
+					padding: 2rem 1rem;
+			}
+
+			.cart-item {
+					flex-direction: column;
+					text-align: center;
+			}
+
+			.cart-item-image {
+					width: 100%;
+					height: 150px;
+			}
+
+			.detail-actions {
+					flex-direction: column;
+			}
+	}
+</style>
+</head>
+<body>
+<!-- Navigation -->
+<nav>
+	<div class="logo">🎀 Doll Museum</div>
+	<div class="nav-content">
+			<ul class="nav-links" id="navLinks">
+					<li><a href="#home">Home</a></li>
+					<li><a href="#about">About</a></li>
+					<li><a href="#gallery">Gallery</a></li>
+					<li><a href="#tour">Museum Tour</a></li>
+					<li><a href="#testimonials">Reviews</a></li>
+					<li><a href="#contact">Contact</a></li>
+			</ul>
+			<a href="#gallery" class="shop-now-btn">Shop Now</a>
+	</div>
+	<div class="mobile-menu" id="mobileMenu">
+			<span></span>
+			<span></span>
+			<span></span>
+	</div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+	<div class="hero-content">
+			<h1>Welcome to the Doll World Museum</h1>
+			<p>Where Every Doll Tells a Magical Story</p>
+			<a href="#gallery" class="cta-btn">Visit the Doll Gallery</a>
+	</div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+	<div class="about">
+			<div class="about-image">
+					<img src="https://via.placeholder.com/400x500/e6d5f5/5a4a6b?text=Artist+Photo" alt="Artist creating dolls">
+			</div>
+			<div class="about-content">
+					<h2 class="section-title">About the Artist</h2>
+					<p>Hello! I'm a passionate doll artist who believes that every doll deserves to be cherished and loved. My journey began as a young dreamer who saw magic in every creation.</p>
+					<p>Each doll I create is handcrafted with love, attention to detail, and a sprinkle of imagination. From vintage-inspired beauties to modern fantasy characters, every piece tells its own unique story.</p>
+					<p>My mission is to bring joy, wonder, and a touch of magic into every home through these beautiful creations.</p>
+			</div>
+	</div>
+</section>
+
+<!-- Gallery Section -->
+<section class="gallery" id="gallery">
+	<h2 class="section-title">Doll Gallery</h2>
+	<div class="gallery-grid">
+			<div class="doll-card" data-doll="1">
+					<div class="doll-card-image">🎎</div>
+					<div class="doll-card-content">
+							<h3>Victorian Grace</h3>
+							<p>A stunning vintage-inspired doll with delicate lace details and porcelain features.</p>
+							<div class="doll-price">₦25,000</div>
+							<div class="card-actions">
+									<button class="btn-secondary view-more-btn" data-doll-id="2">View More</button>
+									<button class="btn-secondary add-cart-btn" data-doll-id="2">Add to Cart</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="doll-card" data-doll="3">
+					<div class="doll-card-image">🧚</div>
+					<div class="doll-card-content">
+							<h3>Fairy Dreams</h3>
+							<p>An enchanting fairy doll with delicate wings and a whimsical spirit.</p>
+							<div class="doll-price">₦28,000</div>
+							<div class="card-actions">
+									<button class="btn-secondary view-more-btn" data-doll-id="3">View More</button>
+									<button class="btn-secondary add-cart-btn" data-doll-id="3">Add to Cart</button>
+							</div>
+					</div>
+			</div>
+
+			<div class="doll-card" data-doll="4">
+					<div class="doll-card-image">💃</div>
+					<div class="doll-card-content">
+							<h3>Modern Fashionista</h3>
+							<p>A contemporary doll with trendy outfits and a bold personality.</p>
+							<div class="doll-price">₦22,000</div>
+							<div class="card-actions">
+									<button class="btn-secondary view-more-btn" data-doll-id="4">View More</button>
+									<button class="btn-secondary add-cart-btn" data-doll-id="4">Add to Cart</button>
+							</div>
+					</div>
+			</div>
+
+			<div class="doll-card" data-doll="5">
+					<div class="doll-card-image">🌸</div>
+					<div class="doll-card-content">
+							<h3>Cherry Blossom</h3>
+							<p>An elegant Japanese-inspired doll adorned with cherry blossom motifs.</p>
+							<div class="doll-price">₦32,000</div>
+							<div class="card-actions">
+									<button class="btn-secondary view-more-btn" data-doll-id="5">View More</button>
+									<button class="btn-secondary add-cart-btn" data-doll-id="5">Add to Cart</button>
+							</div>
+					</div>
+			</div>
+
+			<div class="doll-card" data-doll="6">
+					<div class="doll-card-image">🦄</div>
+					<div class="doll-card-content">
+							<h3>Unicorn Magic</h3>
+							<p>A fantasy doll with unicorn-themed accessories and pastel rainbow hair.</p>
+							<div class="doll-price">₦26,000</div>
+							<div class="card-actions">
+									<button class="btn-secondary view-more-btn" data-doll-id="6">View More</button>
+									<button class="btn-secondary add-cart-btn" data-doll-id="6">Add to Cart</button>
+							</div>
+					</div>
+			</div>
+	</div>
+</section>
+
+<!-- Museum Tour -->
+<section id="tour">
+	<div class="museum-tour">
+			<h2 class="section-title">Museum Tour</h2>
+			<p style="text-align: center; margin-bottom: 2rem;">Explore our collections by theme and discover the perfect doll for you</p>
+			<div class="timeline">
+					<div class="timeline-item" data-collection="vintage" onclick="showCollection('vintage')">
+							<div class="timeline-icon">👑</div>
+							<h3>Vintage Collection</h3>
+							<p>Classic dolls inspired by Victorian and Edwardian eras with timeless elegance.</p>
+					</div>
+					<div class="timeline-item" data-collection="fantasy" onclick="showCollection('fantasy')">
+							<div class="timeline-icon">✨</div>
+							<h3>Fantasy Collection</h3>
+							<p>Magical creatures and fairytale characters brought to life in doll form.</p>
+					</div>
+					<div class="timeline-item" data-collection="modern" onclick="showCollection('modern')">
+							<div class="timeline-icon">🌟</div>
+							<h3>Modern Collection</h3>
+							<p>Contemporary dolls with fashionable styles and diverse representations.</p>
+					</div>
+					<div class="timeline-item" data-collection="cultural" onclick="showCollection('cultural')">
+							<div class="timeline-icon">🌺</div>
+							<h3>Cultural Collection</h3>
+							<p>Beautiful dolls celebrating cultures from around the world.</p>
+					</div>
+			</div>
+	</div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials" id="testimonials">
+	<h2 class="section-title">Happy Collectors</h2>
+	<div class="testimonial-grid">
+			<div class="testimonial-card">
+					<div class="testimonial-avatar">👧</div>
+					<h3>Sarah M.</h3>
+					<p>Absolutely stunning! The attention to detail is incredible. My daughter hasn't put down her new fairy doll since it arrived!</p>
+			</div>
+			<div class="testimonial-card">
+					<div class="testimonial-avatar">👩</div>
+					<h3>Amara O.</h3>
+					<p>These dolls are pure magic! I bought the Victorian Grace for my collection and it's become my favorite piece. Worth every naira!</p>
+			</div>
+			<div class="testimonial-card">
+					<div class="testimonial-avatar">🧑</div>
+					<h3>Michael T.</h3>
+					<p>Purchased a doll as a gift for my niece. The quality exceeded expectations and the packaging was beautiful. Highly recommend!</p>
+			</div>
+	</div>
+</section>
+
+<!-- Shop/Cart Section -->
+<section class="shop-section" id="shop" style="display: none;">
+	<div class="shop-container">
+			<button class="back-btn" id="backToGallery">← Back to Gallery</button>
+			<h2 class="section-title">Shopping Cart</h2>
+			<div class="cart-content">
+					<div class="cart-items" id="cartItems">
+							<p style="text-align: center; color: #8a7a9b;">Your cart is empty. Start adding dolls! 🎀</p>
+					</div>
+					<div class="cart-summary">
+							<h3>Order Summary</h3>
+							<div class="summary-line">
+									<span>Subtotal:</span>
+									<span id="subtotal">₦0</span>
+							</div>
+							<div class="summary-line">
+									<span>Shipping:</span>
+									<span id="shipping">₦2,000</span>
+							</div>
+							<div class="summary-line total">
+									<span>Total:</span>
+									<span id="total">₦0</span>
+							</div>
+							<button class="cta-btn" id="checkoutBtn" style="width: 100%; margin-top: 1rem;">Proceed to Checkout</button>
+					</div>
+			</div>
+	</div>
+</section>
+
+<!-- Doll Detail Page -->
+<section class="doll-detail" id="dollDetail" style="display: none;">
+	<div class="detail-container">
+			<button class="back-btn" id="backToGalleryFromDetail">← Back to Gallery</button>
+			<div class="detail-content" id="detailContent">
+					<!-- Content will be dynamically inserted 
+			</div>
+	</div>
+</section>
+
+<!-- Collection Page --> 
+<section class="collection-page" id="collectionPage" style="display: none;">
+	<div class="shop-container">
+			<button class="back-btn" id="backFromCollection">← Back to Museum Tour</button>
+			<h2 class="section-title" id="collectionTitle">Collection</h2>
+			<p id="collectionDescription" style="text-align: center; margin-bottom: 2rem; color: #8a7a9b; font-size: 1.1rem;"></p>
+			<div class="gallery-grid" id="collectionGrid">
+					<!-- Collection dolls will be dynamically inserted 
+			</div>
+	</div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+	<h2 class="section-title">Get in Touch</h2>
+	<form id="contactForm">
+			<div class="form-group">
+					<label for="name">Name</label>
+					<input type="text" id="name" name="name" required>
+			</div>
+			<div class="form-group">
+					<label for="email">Email</label>
+					<input type="email" id="email" name="email" required>
+			</div>
+			<div class="form-group">
+					<label for="message">Message</label>
+					<textarea id="message" name="message" rows="5" required></textarea>
+			</div>
+			<button type="submit" class="cta-btn">Send Message</button>
+	</form>
+	
+	<div class="social-links">
+			<a href="https://facebook.com" target="_blank" aria-label="Facebook">📘</a>
+			<a href="https://instagram.com" target="_blank" aria-label="Instagram">📷</a>
+			<a href="https://tiktok.com" target="_blank" aria-label="TikTok">🎵</a>
+			<a href="https://twitter.com" target="_blank" aria-label="Twitter">🐦</a>
+	</div>
+</section>
+
+<!-- Footer -->
+<footer>
+	<div class="footer-content">
+			<div class="footer-links">
+					<a href="#home">Home</a>
+					<a href="#about">About</a>
+					<a href="#gallery">Gallery</a>
+					<a href="#tour">Museum Tour</a>
+					<a href="#contact">Contact</a>
+			</div>
+			
+			<div class="newsletter">
+					<h3>Subscribe to Our Newsletter</h3>
+					<form id="newsletterForm">
+							<input type="email" placeholder="Enter your email" required>
+							<button type="submit">Subscribe</button>
+					</form>
+			</div>
+			
+			<p style="margin-top: 2rem;">&copy; 2025 Doll World Museum. All rights reserved. Handcrafted with love ✨</p>
+	</div>
+</footer>
+
+<!-- Floating Cart Badge -->
+<div class="cart-badge" id="cartBadge">
+	🛒
+	<span class="cart-count" id="cartCount" style="display: none;">0</span>
+</div>
+
+<script>
+	// Shopping Cart State
+	let cart = [];
+
+	// Doll Data
+	const dollData = {
+			'1': {
+					name: 'Victorian Grace',
+					price: 25000,
+					description: 'A stunning vintage-inspired doll with delicate lace details and porcelain features. This exquisite piece captures the elegance of the Victorian era with authentic costume design and hand-painted details.',
+					features: ['Hand-painted porcelain face', 'Authentic lace dress', 'Victorian-style hair', 'Includes display stand', 'Limited edition', 'Certificate of authenticity'],
+					icon: '🎎',
+					collection: 'vintage'
+			},
+			'2': {
+					name: 'Princess Aurora',
+					price: 30000,
+					description: 'A magical princess doll with flowing golden hair and a sparkling gown. Perfect for collectors who love fairytale magic and royal elegance.',
+					features: ['Flowing golden hair', 'Sparkly ball gown', 'Crown and accessories', 'Premium quality materials', 'Poseable limbs', 'Comes in beautiful gift box'],
+					icon: '👸',
+					collection: 'fantasy'
+			},
+			'3': {
+					name: 'Fairy Dreams',
+					price: 28000,
+					description: 'An enchanting fairy doll with delicate wings and a whimsical spirit. This magical creation brings fantasy to life with intricate wing details and ethereal styling.',
+					features: ['Translucent fairy wings', 'Glitter accents', 'Flower crown', 'Poseable arms', 'Magical wand included', 'Glow-in-the-dark elements'],
+					icon: '🧚',
+					collection: 'fantasy'
+			},
+			'4': {
+					name: 'Modern Fashionista',
+					price: 22000,
+					description: 'A contemporary doll with trendy outfits and a bold personality. Features modern fashion and diverse representation.',
+					features: ['Trendy outfit', 'Multiple accessories', 'Modern hairstyle', 'Fully articulated', 'Changeable clothes', 'Fashion lookbook included'],
+					icon: '💃',
+					collection: 'modern'
+			},
+			'5': {
+					name: 'Cherry Blossom',
+					price: 32000,
+					description: 'An elegant Japanese-inspired doll adorned with cherry blossom motifs. Celebrates traditional Japanese aesthetics with modern craftsmanship.',
+					features: ['Traditional kimono', 'Cherry blossom details', 'Authentic styling', 'Wooden display base', 'Hand-embroidered details', 'Cultural story card'],
+					icon: '🌸',
+					collection: 'cultural'
+			},
+			'6': {
+					name: 'Unicorn Magic',
+					price: 26000,
+					description: 'A fantasy doll with unicorn-themed accessories and pastel rainbow hair. Perfect for anyone who loves magical creatures and vibrant colors.',
+					features: ['Pastel rainbow hair', 'Unicorn horn headband', 'Sparkly dress', 'Magic wand included', 'Glitter makeup', 'Sticker sheet bonus'],
+					icon: '🦄',
+					collection: 'fantasy'
+			},
+			'7': {
+					name: 'Lady Elizabeth',
+					price: 29000,
+					description: 'An exquisite vintage doll with hand-stitched Edwardian gown and authentic period accessories.',
+					features: ['Hand-stitched gown', 'Period-accurate hat', 'Vintage parasol', 'Collector\'s edition', 'Historical documentation', 'Premium display case'],
+					icon: '👒',
+					collection: 'vintage'
+			},
+			'8': {
+					name: 'Mermaid Princess',
+					price: 31000,
+					description: 'A breathtaking fantasy doll with shimmering tail and ocean-themed accessories.',
+					features: ['Shimmering mermaid tail', 'Pearl accessories', 'Ocean crown', 'Waterproof design', 'Collectible seashell', 'Fantasy storybook'],
+					icon: '🧜‍♀️',
+					collection: 'fantasy'
+			},
+			'9': {
+					name: 'Urban Chic',
+					price: 24000,
+					description: 'A stylish modern doll with streetwear-inspired outfits and urban accessories.',
+					features: ['Streetwear outfit', 'Sneaker collection', 'Backpack accessory', 'Multiple poses', 'Fashion magazine', 'Mix & match pieces'],
+					icon: '🎨',
+					collection: 'modern'
+			},
+			'10': {
+					name: 'Sakura Geisha',
+					price: 35000,
+					description: 'An authentic Japanese geisha doll with traditional makeup and elaborate kimono.',
+					features: ['Authentic geisha makeup', 'Silk kimono', 'Traditional fan', 'Hair ornaments', 'Tea ceremony set', 'Cultural guide book'],
+					icon: '🎌',
+					collection: 'cultural'
+			},
+			'11': {
+					name: 'Tech Trendsetter',
+					price: 23000,
+					description: 'A futuristic modern doll with smart accessories and contemporary style.',
+					features: ['Tech accessories', 'LED features', 'Modern wardrobe', 'Tablet accessory', 'Charging station', 'Digital stickers'],
+					icon: '💻',
+					collection: 'modern'
+			},
+			'12': {
+					name: 'African Queen',
+					price: 33000,
+					description: 'A majestic doll celebrating African heritage with traditional attire and regal accessories.',
+					features: ['Traditional African dress', 'Crown and jewelry', 'Hand-carved accessories', 'Cultural patterns', 'Story card', 'Premium fabric'],
+					icon: '👑',
+					collection: 'cultural'
+			}
+	};
+
+	// Collection Information
+	const collectionInfo = {
+			vintage: {
+					title: 'Vintage Collection',
+					description: 'Step back in time with our exquisite vintage dolls. Each piece is crafted to capture the elegance and grace of bygone eras, from Victorian grandeur to Edwardian sophistication.',
+					icon: '👑'
+			},
+			fantasy: {
+					title: 'Fantasy Collection',
+					description: 'Enter a world of magic and wonder! Our fantasy collection brings mythical creatures and fairytale dreams to life with enchanting details and whimsical designs.',
+					icon: '✨'
+			},
+			modern: {
+					title: 'Modern Collection',
+					description: 'Contemporary style meets artistic craftsmanship. Our modern dolls celebrate today\'s diverse fashions, trends, and personalities with bold and beautiful designs.',
+					icon: '🌟'
+			},
+			cultural: {
+					title: 'Cultural Collection',
+					description: 'Celebrate the beauty of cultures from around the world. Each doll honors traditional dress, customs, and heritage with authentic details and respectful craftsmanship.',
+					icon: '🌺'
+			}
+	};
+
+	// Mobile Menu Toggle
+	const mobileMenu = document.getElementById('mobileMenu');
+	const navContent = document.querySelector('.nav-content');
+	
+	mobileMenu.addEventListener('click', () => {
+			navContent.classList.toggle('active');
+	});
+
+	// Close mobile menu when clicking a link
+	document.querySelectorAll('.nav-links a, .shop-now-btn').forEach(link => {
+			link.addEventListener('click', () => {
+					navContent.classList.remove('active');
+			});
+	});
+
+	// Smooth Scroll
+	document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+			anchor.addEventListener('click', function (e) {
+					e.preventDefault();
+					const target = document.querySelector(this.getAttribute('href'));
+					if (target) {
+							target.scrollIntoView({
+									behavior: 'smooth',
+									block: 'start'
+							});
+					}
+			});
+	});
+
+	// Intersection Observer
+	const observerOptions = {
+			threshold: 0.1,
+			rootMargin: '0px 0px -100px 0px'
+	};
+
+	const observer = new IntersectionObserver((entries) => {
+			entries.forEach(entry => {
+					if (entry.isIntersecting) {
+							entry.target.classList.add('visible');
+					}
+			});
+	}, observerOptions);
+
+	document.querySelectorAll('section').forEach(section => {
+			observer.observe(section);
+	});
+
+	// Add to Cart Functionality
+	document.querySelectorAll('.add-cart-btn').forEach(btn => {
+			btn.addEventListener('click', function(e) {
+					e.stopPropagation();
+					const dollId = this.getAttribute('data-doll-id');
+					console.log('Adding to cart:', dollId);
+					addToCart(dollId);
+					showNotification('Added to cart! 🛒');
+			});
+	});
+
+	// View More Functionality
+	document.querySelectorAll('.view-more-btn').forEach(btn => {
+			btn.addEventListener('click', function(e) {
+					e.stopPropagation();
+					const dollId = this.getAttribute('data-doll-id');
+					showDollDetail(dollId);
+			});
+	});
+
+	// Add to Cart Function
+	function addToCart(dollId) {
+			const existingItem = cart.find(item => item.id === dollId);
+			
+			if (existingItem) {
+					existingItem.quantity += 1;
+			} else {
+					cart.push({
+							id: dollId,
+							...dollData[dollId],
+							quantity: 1
+					});
+			}
+			
+			updateCartBadge();
+			updateCartDisplay();
+	}
+
+	// Update Cart Badge
+	function updateCartBadge() {
+			const cartCount = document.getElementById('cartCount');
+			const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+			
+			if (totalItems > 0) {
+					cartCount.textContent = totalItems;
+					cartCount.style.display = 'flex';
+			} else {
+					cartCount.style.display = 'none';
+			}
+	}
+
+	// Show Cart
+	document.getElementById('cartBadge').addEventListener('click', showCart);
+
+	function showCart() {
+			hideAllSections();
+			document.getElementById('shop').style.display = 'block';
+			updateCartDisplay();
+			window.scrollTo(0, 0);
+	}
+
+	// Update Cart Display
+	function updateCartDisplay() {
+			const cartItemsContainer = document.getElementById('cartItems');
+			
+			if (cart.length === 0) {
+					cartItemsContainer.innerHTML = '<p style="text-align: center; color: #8a7a9b;">Your cart is empty. Start adding dolls! 🎀</p>';
+			} else {
+					cartItemsContainer.innerHTML = cart.map(item => `
+							<div class="cart-item">
+									<button class="remove-item" onclick="removeFromCart('${item.id}')">×</button>
+									<div class="cart-item-image">${item.icon}</div>
+									<div class="cart-item-details">
+											<h3>${item.name}</h3>
+											<div class="cart-item-price">₦${item.price.toLocaleString()}</div>
+											<div class="quantity-control">
+													<button class="quantity-btn" onclick="decreaseQuantity('${item.id}')">-</button>
+													<span class="quantity-display">${item.quantity}</span>
+													<button class="quantity-btn" onclick="increaseQuantity('${item.id}')">+</button>
+											</div>
+									</div>
+							</div>
+					`).join('');
+			}
+			
+			updateCartSummary();
+	}
+
+	// Cart Functions
+	window.removeFromCart = function(dollId) {
+			cart = cart.filter(item => item.id !== dollId);
+			updateCartBadge();
+			updateCartDisplay();
+			showNotification('Item removed from cart');
+	};
+
+	window.increaseQuantity = function(dollId) {
+			const item = cart.find(item => item.id === dollId);
+			if (item) {
+					item.quantity += 1;
+					updateCartBadge();
+					updateCartDisplay();
+			}
+	};
+
+	window.decreaseQuantity = function(dollId) {
+			const item = cart.find(item => item.id === dollId);
+			if (item && item.quantity > 1) {
+					item.quantity -= 1;
+					updateCartBadge();
+					updateCartDisplay();
+			}
+	};
+
+	// Update Cart Summary
+	function updateCartSummary() {
+			const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+			const shipping = cart.length > 0 ? 2000 : 0;
+			const total = subtotal + shipping;
+			
+			document.getElementById('subtotal').textContent = `₦${subtotal.toLocaleString()}`;
+			document.getElementById('shipping').textContent = `₦${shipping.toLocaleString()}`;
+			document.getElementById('total').textContent = `₦${total.toLocaleString()}`;
+	}
+
+	// Show Doll Detail
+	function showDollDetail(dollId) {
+			const doll = dollData[dollId];
+			const detailSection = document.getElementById('dollDetail');
+			const detailContent = document.getElementById('detailContent');
+			
+			detailContent.innerHTML = `
+					<div class="detail-image-section">
+							<div class="detail-main-image">${doll.icon}</div>
+					</div>
+					<div class="detail-info">
+							<h1>${doll.name}</h1>
+							<div class="detail-price">₦${doll.price.toLocaleString()}</div>
+							<p class="detail-description">${doll.description}</p>
+							
+							<div class="detail-features">
+									<h3>✨ Features & Details</h3>
+									<ul>
+											${doll.features.map(feature => `<li>🎀 ${feature}</li>`).join('')}
+									</ul>
+							</div>
+							
+							<div class="detail-actions">
+									<button class="cta-btn" onclick="addToCartFromDetail('${dollId}')">Add to Cart 🛒</button>
+									<button class="btn-secondary" onclick="buyNow('${dollId}')">Buy Now</button>
+							</div>
+					</div>
+			`;
+			
+			hideAllSections();
+			detailSection.style.display = 'block';
+			window.scrollTo(0, 0);
+	}
+
+	// Add to Cart from Detail
+	window.addToCartFromDetail = function(dollId) {
+			addToCart(dollId);
+			showNotification('Added to cart! 🎉');
+	};
+
+	// Buy Now
+	window.buyNow = function(dollId) {
+			addToCart(dollId);
+			showCart();
+	};
+
+	// Back Buttons
+	document.getElementById('backToGallery').addEventListener('click', () => {
+			hideAllSections();
+			showAllSections();
+	});
+
+	document.getElementById('backToGalleryFromDetail').addEventListener('click', () => {
+			hideAllSections();
+			showAllSections();
+	});
+
+	document.getElementById('backFromCollection').addEventListener('click', () => {
+			hideAllSections();
+			showAllSections();
+			document.getElementById('tour').scrollIntoView({ behavior: 'smooth' });
+	});
+
+	// Show Collection Function
+	window.showCollection = function(collectionType) {
+			const collectionPage = document.getElementById('collectionPage');
+			const collectionTitle = document.getElementById('collectionTitle');
+			const collectionDescription = document.getElementById('collectionDescription');
+			const collectionGrid = document.getElementById('collectionGrid');
+			
+			// Get collection info
+			const info = collectionInfo[collectionType];
+			collectionTitle.textContent = info.icon + ' ' + info.title;
+			collectionDescription.textContent = info.description;
+			
+			// Filter dolls by collection
+			const collectionDolls = Object.entries(dollData).filter(([id, doll]) => doll.collection === collectionType);
+			
+			// Generate doll cards
+			collectionGrid.innerHTML = collectionDolls.map(([id, doll]) => `
+					<div class="doll-card" data-doll="${id}">
+							<div class="doll-card-image">${doll.icon}</div>
+							<div class="doll-card-content">
+									<h3>${doll.name}</h3>
+									<p>${doll.description.substring(0, 100)}...</p>
+									<div class="doll-price">₦${doll.price.toLocaleString()}</div>
+									<div class="card-actions">
+											<button class="btn-secondary view-more-btn" data-doll-id="${id}">View More</button>
+											<button class="btn-secondary add-cart-btn" data-doll-id="${id}">Add to Cart</button>
+									</div>
+							</div>
+					</div>
+			`).join('');
+			
+			// Re-attach event listeners for the new buttons
+			attachCollectionEventListeners();
+			
+			// Show collection page
+			hideAllSections();
+			collectionPage.style.display = 'block';
+			window.scrollTo(0, 0);
+	};
+
+	// Attach event listeners to collection page buttons
+	function attachCollectionEventListeners() {
+			// Add to Cart buttons
+			document.querySelectorAll('#collectionGrid .add-cart-btn').forEach(btn => {
+					btn.addEventListener('click', function(e) {
+							e.stopPropagation();
+							const dollId = this.getAttribute('data-doll-id');
+							addToCart(dollId);
+							showNotification('Added to cart! 🛒');
+					});
+			});
+
+			// View More buttons
+			document.querySelectorAll('#collectionGrid .view-more-btn').forEach(btn => {
+					btn.addEventListener('click', function(e) {
+							e.stopPropagation();
+							const dollId = this.getAttribute('data-doll-id');
+							showDollDetail(dollId);
+					});
+			});
+	}
+
+	// Hide/Show Sections
+	function hideAllSections() {
+			document.getElementById('home').style.display = 'none';
+			document.getElementById('about').style.display = 'none';
+			document.getElementById('gallery').style.display = 'none';
+			document.getElementById('tour').style.display = 'none';
+			document.getElementById('testimonials').style.display = 'none';
+			document.getElementById('contact').style.display = 'none';
+			document.getElementById('shop').style.display = 'none';
+			document.getElementById('dollDetail').style.display = 'none';
+			document.getElementById('collectionPage').style.display = 'none';
+	}
+
+	function showAllSections() {
+			document.getElementById('home').style.display = 'flex';
+			document.getElementById('about').style.display = 'block';
+			document.getElementById('gallery').style.display = 'block';
+			document.getElementById('tour').style.display = 'block';
+			document.getElementById('testimonials').style.display = 'block';
+			document.getElementById('contact').style.display = 'block';
+	}
+
+	// Notification Function
+	function showNotification(message) {
+			const notification = document.createElement('div');
+			notification.style.cssText = `
+					position: fixed;
+					top: 100px;
+					right: 30px;
+					background: linear-gradient(135deg, #ffc9e0, #e6d5f5);
+					color: white;
+					padding: 1rem 2rem;
+					border-radius: 25px;
+					box-shadow: 0 10px 30px rgba(90, 74, 107, 0.3);
+					z-index: 9999;
+					font-weight: 600;
+					animation: slideIn 0.3s ease;
+			`;
+			notification.textContent = message;
+			document.body.appendChild(notification);
+			
+			setTimeout(() => {
+					notification.style.animation = 'slideOut 0.3s ease';
+					setTimeout(() => notification.remove(), 300);
+			}, 2000);
+	}
+
+	// Checkout
+	document.getElementById('checkoutBtn').addEventListener('click', () => {
+			if (cart.length === 0) {
+					showNotification('Your cart is empty!');
+					return;
+			}
+			showNotification('Proceeding to checkout... 💳');
+			setTimeout(() => {
+					alert('Payment integration coming soon! For now, please contact us to complete your order. 🎀');
+			}, 1000);
+	});
+
+	// Contact Form
+	document.getElementById('contactForm').addEventListener('submit', (e) => {
+			e.preventDefault();
+			alert('Thank you for your message! We\'ll get back to you soon. 💌');
+			e.target.reset();
+	});
+
+	// Newsletter Form
+	document.getElementById('newsletterForm').addEventListener('click', (e) => {
+			e.preventDefault();
+			alert('Thank you for subscribing! 🎀');
+			e.target.reset();
+	});
+
+	// Sticky Navigation
+	window.addEventListener('scroll', () => {
+			const nav = document.querySelector('nav');
+			if (window.scrollY > 100) {
+					nav.style.padding = '0.5rem 5%';
+			} else {
+					nav.style.padding = '1rem 5%';
+			}
+	});
+</script>
+</body>
+</html>
+

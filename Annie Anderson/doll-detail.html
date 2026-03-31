@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doll Detail</title>
+  <link rel="stylesheet" href="stylesheet/styles.css">
+  <script src="doll-data.js"></script>
+</head>
+<body>
+  <nav>
+    <div class="logo">🎀 Doll Museum</div>
+    <div class="nav-content">
+      <ul class="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#gallery">Gallery</a></li>
+        <li><a href="index.html#tour">Museum Tour</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <a href="index.html#gallery" class="shop-now-btn">Shop Now</a>
+    </div>
+  </nav>
+
+  <main style="padding-top: 6rem;">
+  <section id="detailMain" class="shop-section visible" tabindex="-1" aria-labelledby="detailTitle">
+      <div class="shop-container">
+        <button class="back-btn" id="backBtn">← Back</button>
+        <h1 id="detailTitle">Doll Detail</h1>
+        <div id="detailWrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ensure cart UI is present on the detail page -->
+  <section class="shop-section" id="shop" style="display: none;">
+    <div class="shop-container">
+        <button class="back-btn" id="backToGallery">← Back to Gallery</button>
+        <h2 class="section-title">Shopping Cart</h2>
+        <div class="cart-content">
+            <div class="cart-items" id="cartItems">
+                <p style="text-align: center; color: #8a7a9b;">Your cart is empty. Start adding dolls! 🎀</p>
+            </div>
+            <div class="cart-summary">
+                <h3>Order Summary</h3>
+                <div class="summary-line">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">₦0</span>
+                </div>
+                <div class="summary-line">
+                    <span>Shipping:</span>
+                    <span id="shipping">₦2,000</span>
+                </div>
+                <div class="summary-line total">
+                    <span>Total:</span>
+                    <span id="total">₦0</span>
+                </div>
+                <button class="cta-btn" id="checkoutBtn" style="width: 100%; margin-top: 1rem;">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+  </section>
+
+  <div class="cart-badge" id="cartBadge">
+    🛒
+    <span class="cart-count" id="cartCount" style="display: none;">0</span>
+  </div>
+
+  <!-- load global script so cart functions are available -->
+  <script src="script.js"></script>
+
+  <script>
+  (function(){
+    const params = new URLSearchParams(window.location.search);
+    const dollId = params.get('doll');
+    const source = params.get('source') || 'gallery'; // default to gallery if not specified
+
+    const wrap = document.getElementById('detailWrap');
+    const detailMain = document.getElementById('detailMain');
+
+    if (!dollId) {
+      wrap.innerHTML = '<p>No doll specified.</p>';
+      if (detailMain) detailMain.focus();
+      return;
+    }
+
+    const doll = window.dollData && window.dollData[dollId] ? window.dollData[dollId] : null;
+    if (!doll) {
+      wrap.innerHTML = `<p>No data found for <strong>${dollId}</strong>.</p>`;
+      if (detailMain) detailMain.focus();
+      return;
+    }
+
+    const featuresHTML = (doll.features || []).map(f => `<li>🎀 ${f}</li>`).join('');
+
+    const detailHTML = `
+      <div class="detail-container">
+        <div class="detail-content">
+          <div class="detail-image-section">
+            <div class="detail-main-image">${doll.icon}</div>
+          </div>
+          <div class="detail-info">
+            <h1 id="detailTitleInner">${doll.name}</h1>
+            <div class="detail-price">₦${doll.price.toLocaleString()}</div>
+            <p class="detail-description">${doll.description}</p>
+            <div class="detail-features">
+              <h3>✨ Features & Details</h3>
+              <ul>${featuresHTML}</ul>
+            </div>
+            <div class="detail-actions">
+              <button class="cta-btn" id="addCartDetail">Add to Cart 🛒</button>
+              <button class="btn-secondary" id="buyNowDetail">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    wrap.innerHTML = detailHTML;
+
+    // Wire back button to navigate based on source (AFTER innerHTML is set)
+    const backBtnAfterRender = document.getElementById('backBtn');
+    backBtnAfterRender?.addEventListener('click', ()=>{
+      if(source === 'collection'){
+        // Get the collection name from the referrer or default to modern
+        const collectionName = new URL(document.referrer || '').searchParams.get('collection') || 'modern';
+        window.location.href = `collection.html?collection=${encodeURIComponent(collectionName)}`;
+      } else {
+        // Default: go back to gallery on index.html
+        window.location.href = 'index.html#gallery';
+      }
+    });
+
+    document.getElementById('addCartDetail').addEventListener('click', ()=>{
+      if (window.addToCart) {
+        window.addToCart(dollId);
+        if (window.showNotification) window.showNotification('Added to cart! 🛒');
+      }
+    });
+
+    document.getElementById('buyNowDetail').addEventListener('click', ()=>{
+      if (window.addToCart) {
+        window.addToCart(dollId);
+        if (window.showCart) window.showCart(); else window.location.href = 'index.html#shop';
+      }
+    });
+
+    if(detailMain) detailMain.focus();
+  })();
+  </script>
+</body>
+</html>
